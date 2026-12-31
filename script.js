@@ -8,6 +8,7 @@ button.addEventListener("click", function () {
         alert("Please fill all fields");
     } else {
         localStorage.setItem("studentName", name);
+        localStorage.setItem("roll", roll);
         window.location.href = "dashboard.html";
     }
 });

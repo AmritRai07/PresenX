@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PresenX - Teacher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Scan to mark attendance</h1>
+    <div id="qr" style="display: inline-block; background: white; padding: 16px;"></div>
+    <h2 id="code"></h2>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const qr = new QRCode("qr", { width: 250, height: 250 });
+        let lastCode = "";
+
+        setInterval(async function () {
+            const response = await fetch("http://localhost:3000/code");
+            const code = await response.text();
+            if (code !== lastCode) {
+                qr.makeCode(code);
+                document.getElementById("code").textContent = code;
+                lastCode = code;
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>
